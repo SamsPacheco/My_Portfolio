@@ -1,6 +1,6 @@
 
 import React, { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 import { About, ContactMe, Experience, Home, View01 } from './components'
 import { Navbar } from './components/Navbar'
 import { MyFooter } from './components/MyFooter'

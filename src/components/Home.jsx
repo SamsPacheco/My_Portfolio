@@ -1,29 +1,23 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { motion } from "motion/react"
 
+const DESKTOP_VIDEO = "https://res.cloudinary.com/dy6x06uoe/video/upload/v1745637436/Portfolio_Animation_wanneb.webm";
+const MOBILE_VIDEO = "https://res.cloudinary.com/dy6x06uoe/video/upload/v1745945465/Portfolio_Animation_dvi9jk.mp4";
+
+// webm para escritorio/Mac; mp4 para iOS o pantallas pequeñas.
+const getVideoSrc = () => {
+    const width = window.innerWidth;
+    const userAgent = navigator.userAgent;
+    const isMac = /Macintosh/.test(userAgent);
+    const isIOS = /iPad|iPhone|iPod/.test(userAgent);
+
+    return width > 1024 && (isMac || !isIOS) ? DESKTOP_VIDEO : MOBILE_VIDEO;
+};
 
 export const Home = () => {
 
-    const [videoSrc, setVideoSrc] = useState("");
-
-    useEffect(() => {
-        const isProbablyDesktop = () => {
-          const width = window.innerWidth;
-          const userAgent = navigator.userAgent;
-          const isMac = /Macintosh/.test(userAgent);
-          const isIOS = /iPad|iPhone|iPod/.test(userAgent);
-      
-          return width > 1024 && (isMac || !isIOS);
-        };
-      
-        if (isProbablyDesktop()) {
-          console.log("Es escritorio o Mac compatible");
-          setVideoSrc("https://res.cloudinary.com/dy6x06uoe/video/upload/v1745637436/Portfolio_Animation_wanneb.webm");
-        } else {
-          console.log("Es iOS o pantalla pequeña");
-          setVideoSrc("https://res.cloudinary.com/dy6x06uoe/video/upload/v1745945465/Portfolio_Animation_dvi9jk.mp4");
-        }
-      }, []);   
+    // Inicializador perezoso: se calcula una sola vez al montar, como el useEffect([]) anterior.
+    const [videoSrc] = useState(getVideoSrc);
 
     return (
         <div className='flex flex-col justify-center h-[87dvh] md:h-[88dvh]' id='home'>
