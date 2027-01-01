@@ -1,16 +1,17 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 export const Navbar = () => {
   const [isOpen, setisOpen] = useState(false)
 
-  let offset = 80; //espacio en px del navbar 
+  const offset = 80; //espacio en px del navbar
 
   useEffect(() => {
-    const handleClick = (e) => {
+    const handleClick = (e: MouseEvent) => {
+      if (!(e.target instanceof Element)) return;
       const target = e.target.closest('a[href^="#"]'); // verifica que el click haya venido desde un enlace que apunte al ID, se usa closest para cubrir casos donde el click cae dentro de un span o strong
       if (!target) return;
 
-      const id = target.getAttribute('href').slice(1); // extrae el id y le quita el # con el slice
+      const id = (target.getAttribute('href') ?? '').slice(1); // extrae el id y le quita el # con el slice
       const el = document.getElementById(id);
 
       if (el) {

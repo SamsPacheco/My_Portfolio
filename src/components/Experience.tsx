@@ -1,11 +1,9 @@
-import { useRef, useState } from "react"
-import { motion, useInView } from "motion/react"
+import { useState } from "react"
+import { motion } from "motion/react"
 
 export const Experience = () => {
 
   const [showcase, setshowcase] = useState(false);
-  const ref = useRef(null);
-  const isInview = useInView(ref, {once: true, threshold: 0.25})
 
 
   return (
@@ -13,18 +11,18 @@ export const Experience = () => {
     <div className='h-max flex flex-col justify-center py-5 mt-16 md:my-32' id="projects">
 
       <motion.h1 className='text-3xl md:text-[42px] font-bold bg-gradient-to-r from-[#ff00cc] via-[#ac84ee] to-[#333399] bg-clip-text text-transparent bg-[length:200%_200%] text-center'
-         ref={ref}
          initial={{ opacity: 0}}
-         animate= { isInview && {opacity: 1} }
+         whileInView={{ opacity: 1 }}
+         viewport={{ once: true, amount: 0.25 }}
          transition={{ duration: .5, ease: "easeInOut"}}
       >
         Portfolio Showcase
         <i className="uil uil-graduation-cap px-3"></i>
       </motion.h1>
       <motion.p className='text-[#e1cef7] text-center max-w-[90%] mx-auto py-1 mb-5 mt-2 md:mt-0 text-lg md:text-[20px]'
-         ref={ref}
          initial={{ opacity: 0}}
-         animate= { isInview && {opacity: 1} }
+         whileInView={{ opacity: 1 }}
+         viewport={{ once: true, amount: 0.25 }}
          transition={{ duration: .5, ease: "easeInOut"}}
       >Explore my journey through projects and technical expertise. Each section represents a milestone in my continuous learning path</motion.p>
 
@@ -32,9 +30,9 @@ export const Experience = () => {
 
         {/* bnts */}
         <motion.div className='md:flex gap-5 h-max space-y-3 md:space-y-0'
-          ref={ref}
           initial={{ x: -100, opacity: 0 }}
-          animate={isInview && { x: 0, opacity: 1 }}
+          whileInView={{ x: 0, opacity: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: .5, ease: "easeInOut" }}
         >
           <button
@@ -67,9 +65,9 @@ export const Experience = () => {
             :
 
             <motion.div className='py-10 grid [grid-template-columns:repeat(auto-fit,minmax(150px,1fr))] justify-items-center gap-5 lg:w-[80%] lg:mx-auto md:gap-y-7 mx-auto '
-            ref={ref}
             initial={{ x: 100, opacity: 0 }}
-            animate={isInview && { x: 0, opacity: 1 }}
+            whileInView={{ x: 0, opacity: 1 }}
+            viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: .5, ease: "easeInOut" }}
             >
               

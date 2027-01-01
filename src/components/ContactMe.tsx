@@ -1,37 +1,26 @@
-import React, { useRef } from 'react'
-import { motion, useInView } from "motion/react"
+import { useRef, type SubmitEventHandler } from 'react'
+import { motion } from "motion/react"
 import emailjs from '@emailjs/browser';
 import Swal from 'sweetalert2'
 
 export const ContactMe = () => {
-  
-  const ref = useRef(null);
-  const isInview = useInView(ref, {once: true, threshold: 0.25})
 
-  // formulario 
-  const form = useRef();
+  // formulario
+  const form = useRef<HTMLFormElement>(null);
 
-  const sendEmail = (event) => {
+  const sendEmail: SubmitEventHandler<HTMLFormElement> = (event) => {
     event.preventDefault();
-    // Verificar los valores del formulario antes de enviar
-    // console.log(form.target)
-    const formData = new FormData(form.current);
-    const data = {
-      nombre: formData.get('name'),
-      email: formData.get('email'),
-      mensaje: formData.get('message'),
-    };
-
-    console.log('Datos del formulario:', data);
+    const formElement = form.current;
+    if (!formElement) return;
 
     emailjs.sendForm(
       'service_y1bxo1g',
       'template_s5lmgbh',
-      form.current,
+      formElement,
       'RVpiUzDWSCSYnNKKN'
     )
-    .then((result) => {
-      form.current.reset();
+    .then(() => {
+      formElement.reset();
         Swal.fire({
           position: "center",
           icon: "success",
@@ -39,17 +28,16 @@ export const ContactMe = () => {
           showConfirmButton: false,
           timer: 1000
       });
-      console.log(result)
     }, (error) => {
       Swal.fire({
         icon: "error",
         title: "Oops...",
         text: "Empty form !",
       });
-      console.log(error)
+      console.error(error)
     });
 
-    event.target.reset();
+    event.currentTarget.reset();
 
 };
 
@@ -58,9 +46,9 @@ export const ContactMe = () => {
     <div className='space-y-6' id='contactMe'>
 
       <motion.div className='mx-auto my-4 '
-        ref={ref}
         initial={{ opacity: 0}}
-        animate= { isInview && {opacity: 1} }
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: .5, ease: "easeInOut"}}
       >
         <h1 className='text-3xl md:text-[42px] font-bold bg-gradient-to-r from-[#ff00cc] via-[#ac84ee] to-[#333399] bg-clip-text text-transparent bg-[length:200%_200%] text-center'>
@@ -72,9 +60,9 @@ export const ContactMe = () => {
       <section className='grid grid-cols-1 gap-6 md:[grid-template-columns:repeat(auto-fit,minmax(300px,1fr))]  overflow-hidden mt-12'>
 
         <motion.article className='h-[315px]  text-[#c4ccd8] bg-[#1d3250] rounded-xl flex justify-center items-center'
-          ref={ref}
           initial={{x: -100, opacity: 0}}
-          animate= { isInview && {x: 0, opacity: 1} }
+          whileInView={{ x: 0, opacity: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: .5, ease: "easeInOut"}} 
         >
           <div className=' text-center px-3'>
@@ -85,9 +73,9 @@ export const ContactMe = () => {
         </motion.article>
 
         <motion.article className='h-max rounded-xl'
-          ref={ref}
           initial={{x: 100, opacity: 0}}
-          animate= { isInview && {x: 0, opacity: 1} }
+          whileInView={{ x: 0, opacity: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: .5, ease: "easeInOut"}} 
         >
           <form className='flex flex-col gap-[10px] w-full text-amber-50' ref={form} onSubmit={sendEmail}>

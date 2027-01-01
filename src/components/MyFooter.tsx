@@ -1,5 +1,3 @@
-import React from 'react'
-
 export const MyFooter = () => {
     return (
         <section className='text-white text-center my-10 md:mt-20  md:mb-5'>
