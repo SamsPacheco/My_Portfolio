@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { motion } from "motion/react"
 
 const DESKTOP_VIDEO = "https://res.cloudinary.com/dy6x06uoe/video/upload/v1745637436/Portfolio_Animation_wanneb.webm";
@@ -46,7 +46,7 @@ export const Home = () => {
 
                     >Creating innovative websites with elegant desing, optimized code and a focus on user experience for quality digital products.</p>
                     <div className='flex flex-wrap justify-center lg:justify-start gap-2 mt-4'>
-                        <span className='px-3 md:p-2 md:rounded-lg border border-gray-400 text-white/60 rounded-[3px] bg-gray-400/30' initial={{ opacity: [0, 0.4, 0.6, 1], y: 150 }} // Empieza abajo y oculto
+                        <span className='px-3 md:p-2 md:rounded-lg border border-gray-400 text-white/60 rounded-[3px] bg-gray-400/30'
                         >React</span>
 
                         <span className='px-3 md:p-2 md:rounded-lg border border-gray-400 text-white/60 rounded-[3px] bg-gray-400/30'
@@ -97,12 +97,16 @@ export const Home = () => {
 
                 {/* video */}
                
-                <motion.div className='hidden lg:block mb-20 w-[1000px] '
+                {/* Safari reproduce WebM pero ignora su transparencia y pinta negro lo transparente
+                    (el mp4 tampoco tiene alfa). Con mix-blend-lighten sobre el color de fondo de la
+                    página, el negro queda como #04152D y la ilustración, más clara, no cambia.
+                    isolate + bg fijan contra qué color se mezcla. */}
+                <motion.div className='hidden lg:block mb-20 w-[1000px] isolate bg-[#04152D]'
                     initial={{y: -100, opacity: 0}}
                     animate= {{y: 0, opacity: 1}}
-                    transition={{ duration: .5, ease: "easeInOut", delay: .8}} 
+                    transition={{ duration: .5, ease: "easeInOut", delay: .8}}
                 >
-                    <video preload='auto' autoPlay muted loop disablePictureInPicture className='w-auto h-auto' src = {videoSrc} />
+                    <video preload='auto' autoPlay muted loop disablePictureInPicture className='w-auto h-auto mix-blend-lighten' src = {videoSrc} />
                     
                 </motion.div>
 

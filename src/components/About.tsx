@@ -1,10 +1,7 @@
-import React, { useRef } from 'react'
-import { motion, useInView } from "motion/react"
+import { motion } from "motion/react"
 
 export const About = () => {
 
-    const ref = useRef(null);
-    const isInview = useInView(ref, {once: true, threshold: 0.25})
 
 
     return (
@@ -12,9 +9,9 @@ export const About = () => {
 
 
             <motion.div
-                ref={ref}
                 initial={{ x: -100, opacity: 0 }}
-                animate={isInview && { x: 0, opacity: 1 }}
+                whileInView={{ x: 0, opacity: 1 }}
+                viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: .5, ease: "easeInOut" }}
             >
 
@@ -35,9 +32,9 @@ export const About = () => {
 
             {/* description */}
             <motion.section className='flex items-center lg:justify-between md:mt-3'
-                ref={ref}
                 initial={{ x: -100, opacity: 0 }}
-                animate={isInview && { x: 0, opacity: 1 }}
+                whileInView={{ x: 0, opacity: 1 }}
+                viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: .5, ease: "easeInOut" }}
             >
 
@@ -76,9 +73,9 @@ export const About = () => {
 
             {/* projects / certifications / experiences */}
             <motion.section className='md:flex md:items-center gap-5 mt-8 py-3 overflow-hidden space-y-3 md:space-y-0'
-                ref={ref}
                 initial={{ y: -100, opacity: 0 }}
-                animate={isInview && { y: 0, opacity: 1 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: .5, ease: "easeInOut" }}
             >
                 <article className='flex-1 py-5 bg-[#1e324e] rounded-lg space-y-4'

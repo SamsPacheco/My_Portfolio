@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from "motion/react"
 import { About, ContactMe, Experience, Home, View01 } from './components'
 import { Navbar } from './components/Navbar'
@@ -36,26 +36,26 @@ export const MyPortfolio = () => {
 
               <motion.section
                 whileInView={{ opacity: 1 }}
-                viewport={{ once: true, amount: 0.4, rootMain: "-150px 0px" }}
+                viewport={{ once: true, amount: 0.4, margin: "-150px 0px" }}
               >
                 <About />
               </motion.section>
 
               <motion.section
                 whileInView={{ opacity: 1 }}
-                viewport={{ once: true, amount: 0.4, rootMain: "-150px 0px" }}>
+                viewport={{ once: true, amount: 0.4, margin: "-150px 0px" }}>
                 <Experience />
               </motion.section>
 
               <motion.section
                 whileInView={{ opacity: 1 }}
-                viewport={{ once: true, amount: 0.4, rootMain: "-150px 0px" }}>
+                viewport={{ once: true, amount: 0.4, margin: "-150px 0px" }}>
                 <ContactMe />
               </motion.section>
 
               <motion.section
                 whileInView={{ opacity: 1 }}
-                viewport={{ once: true, amount: 0.4, rootMain: "-150px 0px" }}>
+                viewport={{ once: true, amount: 0.4, margin: "-150px 0px" }}>
                 <MyFooter />
               </motion.section>
 
